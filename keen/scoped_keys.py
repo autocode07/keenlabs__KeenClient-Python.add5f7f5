@@ -106,11 +106,10 @@ def decode_aes256(key, iv_plus_encrypted):
     :param key: string, 64 hex characters long
     :param iv_plus_encrypted: string, a hexed IV + hexed ciphertext
     """
-    # grab first AES.block_size bytes (aka 2 * AES.block_size characters of hex) - that's the IV
-    iv_size = 2 * AES.block_size
-    hexed_iv = iv_plus_encrypted[:iv_size]
+    # grab first 16 bytes (aka 32 characters of hex) - that's the IV
+    hexed_iv = iv_plus_encrypted[:32]
     # grab everything else - that's the ciphertext (aka encrypted message)
-    hexed_ciphertext = iv_plus_encrypted[iv_size:]
+    hexed_ciphertext = iv_plus_encrypted[32:]
     # unhex the iv and ciphertext
     iv = binascii.unhexlify(hexed_iv)
     ciphertext = binascii.unhexlify(hexed_ciphertext)
