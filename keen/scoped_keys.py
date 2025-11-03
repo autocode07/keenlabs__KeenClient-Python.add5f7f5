@@ -157,9 +157,10 @@ def old_decode_aes(key, iv_plus_encrypted):
     :param iv_plus_encrypted: string, a hexed IV + hexed ciphertext
     """
     # grab first 16 bytes (aka 32 characters of hex) - that's the IV
-    hexed_iv = iv_plus_encrypted[:32]
+    iv_size = 2 * 16
+    hexed_iv = iv_plus_encrypted[:iv_size]
     # grab everything else - that's the ciphertext (aka encrypted message)
-    hexed_ciphertext = iv_plus_encrypted[32:]
+    hexed_ciphertext = iv_plus_encrypted[iv_size:]
     # unhex the iv and ciphertext
     iv = binascii.unhexlify(hexed_iv)
     ciphertext = binascii.unhexlify(hexed_ciphertext)
