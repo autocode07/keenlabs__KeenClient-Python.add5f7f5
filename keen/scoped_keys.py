@@ -184,7 +184,3 @@ def decrypt(api_key, scoped_key):
         json_string = decode_aes256(api_key, scoped_key)
     else:
         json_string = old_decode_aes(api_key, scoped_key)
-    try:
-        return json.loads(json_string)
-    except TypeError:
-        return json.loads(json_string.decode())
